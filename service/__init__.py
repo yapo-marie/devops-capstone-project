@@ -4,6 +4,7 @@ Package for the application models and service routes
 This module creates and configures the Flask app and sets up the logging
 and SQL database
 """
+import os
 import sys
 from flask import Flask
 from service import config
@@ -15,7 +16,7 @@ from flask_cors import CORS
 # Create Flask application
 app = Flask(__name__)
 app.config.from_object(config)
-talisman = Talisman(app)
+talisman = Talisman(app, force_https=os.getenv("FORCE_HTTPS", "true").lower() == "true")
 CORS(app)
 
 # Import the routes After the Flask app is created
