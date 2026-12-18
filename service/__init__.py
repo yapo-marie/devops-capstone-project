@@ -16,7 +16,7 @@ from flask_cors import CORS
 # Create Flask application
 app = Flask(__name__)
 app.config.from_object(config)
-talisman = Talisman(app, force_https=os.getenv("FORCE_HTTPS", "true").lower() == "true")
+talisman = Talisman(app)
 CORS(app)
 
 # Import the routes After the Flask app is created
